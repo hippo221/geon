@@ -151,11 +151,16 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 #hbad{right:12px;top:12px;display:flex;align-items:center;gap:5px;background:#2b2240;border-radius:16px;padding:6px 12px;color:#fff;font-size:15px}
 #hbadges{display:flex;gap:5px}#hbadges i{width:26px;height:26px;border-radius:50%;border:3px solid #fff;background:#3a2f5a;display:grid;place-items:center;font-style:normal;font-size:14px}#hbadges i.on{background:#22c3a6}
 #hquest{right:12px;top:64px;width:268px;background:#fff6e4;border:4px solid #2b2240;border-radius:16px;box-shadow:0 4px 0 #2b2240;padding:8px 12px;font-size:16px;line-height:1.5}
-#hquest>b{font-weight:400;color:#c76a00;font-size:18px;display:block}#hquest div{color:#6b5f80}#hquest div.ok{color:#14935a}#hquest .topic{margin-top:4px;padding-top:4px;border-top:2px dashed #e3d2b0;color:#2b2240;font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:13px}
+#hquest>b{font-weight:400;color:#c76a00;font-size:18px;display:block}#hquest div{color:#6b5f80}#hquest div.cur{color:#2b2240;background:#ffe58a;border-radius:8px;margin:0 -6px;padding:0 6px}#hquest div.ok{color:#14935a}#hquest .topic{margin-top:4px;padding-top:4px;border-top:2px dashed #e3d2b0;color:#2b2240;font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:13px}
 .mini{height:30px;padding:0 10px;border:3px solid #2b2240;border-radius:10px;background:#ffd23f;font-family:Jua,sans-serif;font-size:14px;color:#2b2240}
 #htools{left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 280px)}
 .tb{height:46px;padding:0 14px;border:4px solid #2b2240;border-radius:14px;background:#fff6e4;font-family:Jua,sans-serif;font-size:17px;box-shadow:0 4px 0 #2b2240;display:flex;align-items:center;gap:6px}
-.tb[hidden]{display:none}.tb em{font-style:normal;background:#2b2240;color:#fff;border-radius:8px;padding:0 6px;font-size:13px}.tb.y{background:#ffd23f}
+.tb[hidden]{display:none}.nudge{animation:ndg 1s ease-in-out infinite;background:#ffd23f!important;position:relative;z-index:6}@keyframes ndg{0%,100%{box-shadow:0 4px 0 #2b2240,0 0 0 0 rgba(255,210,63,.9)}50%{box-shadow:0 4px 0 #2b2240,0 0 0 10px rgba(255,210,63,0);transform:translateY(-3px)}}
+.gate .gh{display:flex;gap:12px;align-items:center;margin-bottom:8px}.gate .gh img{width:72px;height:72px;flex:none;border:3px solid #2b2240;border-radius:16px;background:#fff}.gate .gh h2{margin:0}.gate .gh p{margin:2px 0 0;font-weight:700}
+.gsum{display:grid;grid-template-columns:86px 1fr;gap:4px 10px;margin:6px 0;background:#fff;border:3px solid #2b2240;border-radius:12px;padding:8px 12px;font-size:14px}.gsum dt{font-weight:900;color:#c76a00}.gsum dd{margin:0}
+.gq{margin:10px 0 4px;font-family:Jua,sans-serif;font-size:19px}.gq small{font-family:'Noto Sans KR',sans-serif;font-size:13px;color:#6b5f80}
+.selfs{display:flex;flex-direction:column;gap:6px}.self{display:flex;gap:10px;align-items:center;background:#fff;border:3px solid #2b2240;border-radius:12px;padding:10px 12px;font-weight:700;cursor:pointer}.self input{width:24px;height:24px;flex:none}.self:has(input:checked){background:#d6f5e6}
+.btn:disabled{opacity:.45;cursor:default}.tb em{font-style:normal;background:#2b2240;color:#fff;border-radius:8px;padding:0 6px;font-size:13px}.tb.y{background:#ffd23f}
 #minibox{left:12px;bottom:12px;background:#2b2240;border:4px solid #2b2240;border-radius:14px;overflow:hidden;box-shadow:0 4px 0 #120c22}#mini{display:block;width:220px}
 #bact{right:16px;bottom:16px;width:88px;height:88px;border-radius:50%;border:5px solid #2b2240;background:#ff8a00;color:#fff;font-family:Jua,sans-serif;font-size:20px;box-shadow:0 6px 0 #2b2240;display:none}
 @media (pointer:coarse){#bact{display:block}}
@@ -272,7 +277,7 @@ const OWL_INTRO = [
   "뒤 단계에서 앞 단계의 문제를 발견해도 괜찮아요. 언제든 되돌아와 고칠 수 있어요. 고친 내용은 '조정 기록'에 차곡차곡 남는데, 이게 바로 글을 잘 쓰는 사람들의 비밀이에요.",
   "첫 번째 할 일! 마을을 걸어 다니며 하소연을 세 곳 이상 들어 보세요. 머리 위에 빨간 느낌표(!)가 뜬 친구에게 다가가 스페이스 키를 누르면 돼요. 태블릿이라면 친구를 톡 누르세요.",
   "하소연을 다 들었다면 건의할 문제를 하나 고르고, 그 문제를 '해결할 권한이 있는 사람'을 찾아가세요. 누구에게 가야 할지는 제가 알려 주지 않을 거예요. 직접 추리해 보세요!",
-  "길을 잃으면 왼쪽 아래 작은 지도를, 무엇을 할지 모르겠으면 오른쪽 위 '도움말'을 눌러 보세요. 그럼 출발! 저는 동쪽 끝 점검 게이트에서 기다릴게요. 부엉!"
+  "노란 화살표가 다음에 갈 곳을 알려 줄 거예요. 계획 카드를 다 쓰면 제가 날아가서 점검해 줄게요. 그럼 출발! 부엉!"
 ];
 
 /* ---------- 하소연 NPC ---------- */
@@ -540,34 +545,14 @@ const LOOKS = {
 
 /* ---------- 점검 게이트 1 (계획하기) ---------- */
 const GATE1 = {
-  notYet:"아직 게이트를 지날 준비가 안 됐어요. 오른쪽 위 '지금 할 일'을 먼저 모두 채워 오세요. 그래도 막히면 '도움말'을 눌러 보세요.",
-  start:[
-    "부엉! 여기까지 왔군요, {name} 탐험가님. 이곳은 첫 번째 점검 게이트, '계획하기'의 출구예요.",
-    "계획하기 단계에서 정해야 할 것은 세 가지였어요. 누구에게 쓰는가, 무엇을 위해 쓰는가, 그리고 읽을 사람은 무엇을 중요하게 여기는가.",
-    "먼저 제 돋보기로 계획 카드를 빠르게 훑어볼게요. 그다음 몇 가지를 물어볼 테니, 카드를 보면서 솔직하게 답해 주세요."
-  ],
-  q:[
-    {t:"질문 하나. 건의 대상인 '{target}'에게 이 문제를 해결할 권한이 정말 있나요? 직접 만나 보고 확인했나요?", fix:'건의 대상'},
-    {t:"질문 둘. 건의 목적을 다시 읽어 보세요. '무엇을 위해' 이 글을 쓰는지 한 문장으로 분명하게 드러나나요?", fix:'건의 목적'},
-    {t:"질문 셋. 예상 독자 분석에 '읽을 사람이 무엇을 걱정할지'를 적었나요? 그 걱정에 내가 무엇을 강조할지도 적었나요?", fix:'예상 독자 분석'}
-  ],
-  noReader:"잠깐만요! 돋보기로 보니 독자 분석에 관심사 카드에 적힌 말이 하나도 보이지 않아요. 건의 대상이 중요하게 여기는 점을 적어야, 그 사람을 설득하는 글을 쓸 수 있어요.",
-  fix:"좋아요, 솔직하게 답해 줘서 고마워요. 이게 바로 '점검'이에요. 계획 카드로 되돌아가서 고쳐 보세요. 고친 내용은 조정 기록에 남아요.",
-  pass:[
-    "훌륭해요! 계획 카드가 단단해졌어요. 누구에게, 무엇을 위해, 어떤 점을 강조해서 쓸지가 분명하네요.",
-    "첫 번째 점검 배지를 드릴게요. 부엉, 부엉!",
-    "이제 게이트 너머 '아이디어 숲'으로 가세요. 그곳에서는 건의문에 담을 내용을 떠올리고 모으는 일을 해요. 마을에서 들은 하소연은 벌써 구슬이 되어 주머니에 들어 있답니다.",
-    "아, 그리고 기억하세요. 숲에서 일하다가 계획이 부족하다는 걸 알게 되면 언제든 되돌아와도 괜찮아요. 숲 입구의 보라색 포털이 마을로 이어져 있어요."
-  ]
+  notYet:"아직 게이트를 지날 준비가 안 됐어요. 오른쪽 '지금 할 일'에서 ▶ 표시된 것부터 해 보세요. 노란 화살표가 갈 곳을 알려 줄 거예요.",
+  pass:"부엉, 부엉! 첫 번째 점검 배지예요. 동쪽 끝 게이트가 열렸어요. 노란 화살표를 따라 아이디어 숲으로 가세요. 마을에서 들은 하소연은 벌써 구슬이 되어 주머니에 들어 있어요!"
 };
 
 /* ---------- 아이디어 숲 ---------- */
 const FOREST_INTRO = [
-  "(부엉이 목소리가 숲에 울린다) 부엉! 아이디어 숲에 온 걸 환영해요. 여기서는 건의문에 들어갈 내용을 떠올리고 모아요.",
-  "숲 곳곳에 아이디어 구슬이 떠 있어요. 가까이 가면 저절로 주워져요. 그런데 조심하세요! 숲에는 주제와 상관없는 구슬도 섞여 있답니다.",
-  "숲에 사는 친구 세 명에게 인터뷰를 할 수도 있어요. 질문은 탐험가님이 직접, 자기 말로 써야 해요. 좋은 질문을 하면 좋은 대답이 돌아온답니다.",
-  "그리고 탐험가님의 머릿속에도 구슬이 있어요. 구슬 주머니를 열어 '내 생각 구슬'에 해결 방안 아이디어를 두 개 이상 써 넣으세요.",
-  "모은 구슬을 살펴보고, 주제와 관련 없는 구슬은 골라내 버리세요. 준비가 되면 숲 동쪽 끝 두 번째 점검 게이트에서 만나요!"
+  "(부엉이 목소리) 아이디어 숲에 온 걸 환영해요! 여기서는 건의문에 담을 내용을 모아요. 숲 곳곳의 구슬은 가까이 가면 저절로 주워져요. 그런데 주제와 상관없는 구슬도 섞여 있어요!",
+  "친구 두 명 이상에게 내 말로 질문해 인터뷰하세요. 마지막으로 구슬 주머니에서 내 생각(해결 방안)을 두 개 쓰고, 관련 없는 구슬을 버리고 닫으면 제가 바로 점검하러 갈게요!"
 ];
 const ORBS = {
   shade:{rel:["그늘막을 세우면 한낮 쉼터 바닥 온도를 10도 가까이 낮출 수 있다","쉼터 옆 화단에 키 큰 나무를 심는 방법도 있다","접이식 파라솔은 그늘막보다 값이 싸다","점심시간마다 쉼터를 찾는 학생이 약 80명이다","그늘이 생기면 복도·계단에 몰리던 학생이 쉼터로 흩어진다","더위 때문에 보건실을 찾는 학생이 줄어들 것이다"], trick:"운동장 스탠드 의자의 페인트가 벗겨졌다"},
@@ -614,21 +599,8 @@ const INTERVIEW = {
 
 /* ---------- 점검 게이트 2 (내용 생성하기) ---------- */
 const GATE2 = {
-  start:[
-    "부엉! 두 번째 점검 게이트예요. 아이디어 숲에서 모은 것들을 함께 살펴볼게요.",
-    "내용 생성하기에서 중요한 건 두 가지예요. 주제와 관련 있는 내용인가, 그리고 근거가 충분한가."
-  ],
-  bad:"돋보기에 걸린 구슬이 있어요! 이 구슬들은 '{topic}'와(과) 관련이 있을까요? 구슬 주머니를 열어 다시 살펴보세요.",
-  q:[
-    {t:"질문 하나. 남겨 둔 구슬이 모두 '{topic}'와(과) 관련 있나요?"},
-    {t:"질문 둘. 건의 대상이 걱정하는 점(관심사)에 답할 수 있는 구슬이 있나요? 예를 들어 비용이나 안전, 공평함 같은 걱정 말이에요."}
-  ],
-  fix:"좋아요. 구슬 주머니로 되돌아가 살펴보세요. 필요하면 포털로 마을에 돌아가 하소연을 더 들어도 돼요. 그것도 훌륭한 조정이랍니다.",
-  pass:[
-    "멋져요! 구슬이 알차게 모였어요. 이 구슬들은 '생각 그물'로 이어져 다음 단계의 재료가 돼요.",
-    "두 번째 점검 배지를 드릴게요. 부엉, 부엉!",
-    "다음은 '다리 공방'에서 구슬을 묶고 순서를 정하는 '내용 조직하기' 단계예요. 이번 시험판은 여기까지랍니다. 정말 수고 많았어요!"
-  ]
+  notYet:"아직 준비가 덜 됐어요. 오른쪽 '지금 할 일'에서 ▶ 표시된 것을 먼저 채워 오세요. 필요하면 포털로 마을에 돌아가도 좋아요.",
+  pass:"부엉, 부엉! 두 번째 점검 배지예요. 모은 구슬은 '생각 그물'로 이어졌어요. 이번 시험판은 여기까지! 정말 수고 많았어요."
 };
 
 /* ---------- 도움말(지금 단계에 맞는 귀띔) ---------- */
@@ -636,11 +608,11 @@ const HINTS = {
   hear:"빨간 느낌표(!)가 뜬 친구를 찾아 말을 걸어 보세요. 왼쪽 아래 작은 지도에 빨간 점으로 표시되어 있어요. 세 곳 이상 들으면 문제를 고를 수 있어요.",
   pick:"하소연을 세 곳 이상 들었어요. 오른쪽 '지금 할 일'에서 '문제 고르기' 버튼을 눌러 건의할 문제를 하나 고르세요. 마을 게시판에서 직접 찾은 문제를 적을 수도 있어요.",
   find:"이 문제를 '해결할 권한'이 있는 사람은 누구일까요? 문제가 생긴 곳을 관리하는 사람, 그 일을 결정하는 사람을 떠올려 보세요. 어른들에게 말을 걸면 맡은 일을 알려 줘요. 파란 점이 어른들이에요.",
-  cards:"건의 대상에게 다시 말을 걸어 '관심사 물어보기'를 고르세요. 질문을 잘 고르면 관심사 카드가 한 장씩 나와요. 상관없는 질문도 섞여 있으니 잘 골라 보세요.",
-  plan:"아래쪽 '계획 카드' 버튼을 눌러 건의 주제, 목적, 예상 독자 분석을 써 보세요. 독자 분석에는 관심사 카드에 적힌 말을 넣어 '○○은 ~을 중요하게 여기므로 ~을 강조한다'처럼 쓰면 좋아요.",
-  gate1:"모든 준비가 끝났어요! 마을 동쪽 끝(오른쪽) 점검 게이트에 있는 부엉이에게 가세요. 광장에서 동쪽으로 난 길을 따라가면 돼요.",
-  forest:"숲을 돌아다니며 구슬을 줍고, 친구 세 명 가운데 두 명 이상을 인터뷰하세요. 구슬 주머니에서 '내 생각 구슬'을 두 개 이상 쓰고, 관련 없는 구슬은 골라내세요.",
-  gate2:"준비가 끝났어요. 숲 동쪽 끝(오른쪽) 두 번째 점검 게이트의 부엉이에게 가세요.",
+  cards:"건의 대상에게 다시 말을 걸어 보세요. 질문 목록에서 그 사람이 무엇을 중요하게 여기는지 알 수 있는 질문을 고르면 관심사 카드가 나와요. 상관없는 질문도 섞여 있어요.",
+  plan:"아래쪽 '계획 카드' 버튼을 눌러 건의 주제, 목적, 예상 독자 분석을 쓰고 저장하세요. 저장하면 부엉이가 바로 점검해 줘요. 독자 분석에는 관심사 카드에 적힌 말을 넣어 '○○은 ~을 중요하게 여기므로 ~을 강조한다'처럼 쓰면 좋아요.",
+  gate1:"계획 카드를 열어 저장하면 부엉이가 바로 점검해 줘요. 동쪽 끝 게이트의 부엉이에게 가도 돼요.",
+  forest:"숲을 돌아다니며 구슬을 줍고, 친구 두 명 이상을 인터뷰하세요. 마지막으로 구슬 주머니에서 '내 생각 구슬' 두 개를 쓰고 관련 없는 구슬을 버린 뒤 닫으면 부엉이가 바로 점검해 줘요.",
+  gate2:"준비가 끝났어요. 구슬 주머니를 열어 확인하고 닫으면 부엉이가 바로 점검해 줘요.",
   done:"시험판의 모든 단계를 마쳤어요! '결과 보기'에서 계획 카드와 생각 그물을 확인할 수 있어요."
 };
 
@@ -864,18 +836,21 @@ function updatePlayer(dt){
   player.moving = len > 0.01;
   if (player.moving) {
     ix /= len; iy /= len;
-    const sp = 250 * dt;
+    const sp = 380 * dt;
     if (!hitAt(player.x + ix * sp, player.y)) player.x += ix * sp;
     if (!hitAt(player.x, player.y + iy * sp)) player.y += iy * sp;
     if (Math.abs(ix) > Math.abs(iy) + .1) player.dir = ix < 0 ? 'left' : 'right'; else player.dir = iy < 0 ? 'up' : 'down';
-    player.stepT += dt; if (player.stepT > .16) { player.stepT = 0; player.step ^= 1; }
+    player.stepT += dt; if (player.stepT > .11) { player.stepT = 0; player.step ^= 1; }
   }
   if (player.jump > 0) player.jump = Math.max(0, player.jump - dt);
   // 지역 이동
   if (mapId === 'village' && G.gate1 && player.x > 2430 * S && player.y > 920 * S && player.y < 1060 * S) goMap('forest', 330, 770, 'right');
   if (mapId === 'forest' && Math.hypot(player.x - 150, player.y - 765) < 46 && !busy) portalBack();
   if (mapId === 'forest') pickOrbs();
+  const gp = mapId === 'village' ? (!G.gate1 && planReady() ? {x:2330*S, y:1050*S, t:'gate1'} : null) : (!G.gate2 && gate2Ready() ? {x:2294, y:820, t:'gate2'} : null);
+  if (gp) { const d = Math.hypot(gp.x - player.x, gp.y - player.y); if (d < 120 && !player.gateAsked && !busy && !dlgOpen) { player.gateAsked = true; act({type:gp.t, id:gp.t, x:gp.x, y:gp.y}); } if (d > 220) player.gateAsked = false; }
 }
+function gate2Ready(){ const ideas = G.ideas.filter(t => t.trim().length >= 8).length; const total = G.orbs.filter(o => !o.thrown && !isIrrelevant(o)).length + ideas; return total >= 6 && Object.keys(G.interviews).length >= 2 && ideas >= 2; }
 function drawPlayer(){
   const v = player.dir === 'up' ? 'back' : player.dir === 'down' ? 'front' : 'left';
   const m = player.moving ? (player.step ? 'A' : 'B') : 'none';
@@ -980,18 +955,15 @@ async function talkComplain(id){
   const C = COMPLAINTS[id];
   if (G.heard[id]) { await line(id, C.again); return; }
   await lines(id, C.lines);
-  const n = await ask('me', '(어떻게 대답할까?)', ['정말 속상했겠다. 내가 꼭 건의해 볼게!', '그렇구나. 조금 더 생각해 볼게.']);
-  await line(id, n === 0 ? '정말? 고마워! 네가 들은 이야기, 잊지 말고 꼭 써 줘.' : '응, 천천히 생각해 봐. 다른 친구들 이야기도 들어 보면 좋을 거야.');
   G.heard[id] = true;
   const topic = problemOf(id);
   C.orbs.forEach(t => addOrb(t, '하소연', topic));
   toast(`<b>하소연 구슬 ${C.orbs.length}개</b>를 얻었어요 · ${esc(C.spot)}`, 'ok');
-  const cnt = Object.keys(G.heard).length;
   save(); updateHud();
-  if (cnt >= 3 && !G.problem && !G.hintPick) {
+  if (Object.keys(G.heard).length >= 3 && !G.problem && !G.hintPick) {
     G.hintPick = true;
-    await lines('owl', ["(어디선가 부엉이 목소리가 들린다) 부엉! 벌써 하소연을 세 곳에서 들었군요.",
-      "이제 건의할 문제를 하나 고를 수 있어요. 오른쪽 '지금 할 일'의 '문제 고르기' 버튼을 눌러 보세요. 더 많이 들어 본 다음 골라도 좋아요. 들은 하소연은 모두 근거가 되거든요."]);
+    await line('owl', "(부엉이 목소리) 부엉! 하소연을 세 곳에서 들었어요. 이제 건의할 문제를 하나 골라 볼까요? 더 들어 보고 싶으면 창을 닫고 나중에 골라도 돼요.");
+    openPicker();
   }
 }
 async function lookSpot(id){
@@ -1008,63 +980,66 @@ async function lookSpot(id){
 /* ============================== 건의 대상 ============================== */
 async function talkAdult(id){
   const A = ADULTS[id];
-  if (!G.met[id]) { await lines(id, A.intro); G.met[id] = true; } else await line(id, A.hello);
-  for (;;) {
-    const opts = [], acts = [];
-    if (G.problem && G.problem !== 'custom' && !G.found) { opts.push('건의하고 싶은 게 있어요.'); acts.push('propose'); }
-    if (G.found && G.target === id && G.problem !== 'custom') { opts.push(G.cards.length < 3 ? '무엇을 중요하게 여기시는지 여쭤봐도 될까요?' : '관심사를 한 번 더 여쭤볼게요.'); acts.push('cards'); }
-    opts.push('무슨 일을 맡고 계세요?'); acts.push('role');
-    opts.push('안녕히 계세요.'); acts.push('bye');
-    const c = await ask(id, A.qPrompt && acts[0] === 'cards' ? A.qPrompt : '무슨 이야기를 할까요?', opts);
-    const a = acts[c];
-    if (a === 'bye') { await line(id, '그래요, 또 와요.'); return; }
-    if (a === 'role') { await line(id, A.role); continue; }
-    if (a === 'propose') {
-      const P = PROBLEMS[G.problem];
-      await line('me', P.ask);
-      if (P.target === id) {
-        await lines(id, A.accept);
-        G.found = true; G.target = id; G.tries.push({who:id, ok:true});
-        toast(`<b>건의 대상을 찾았어요!</b> ${esc(PEOPLE[id].name)}`, 'ok');
-        save(); updateHud();
-        await askCards(id); return;
-      } else {
-        G.tries.push({who:id, ok:false});
-        await lines(id, WRONG_TAIL.map(t => t.replace('{role}', A.role)));
-        save(); updateHud();
-        const wrongs = G.tries.filter(t => !t.ok).length;
-        if (wrongs === 2) await line('owl', "(부엉이 목소리) 괜찮아요, 틀려 봐야 찾을 수 있어요. 어른들이 맡은 일을 잘 들어 보세요. '그 문제가 생긴 곳을 관리하는 사람', 또는 '그 일을 정하는 사람'이 누구일까요?");
-        continue;
-      }
+  const first = !G.met[id];
+  if (first) { await lines(id, A.intro); G.met[id] = true; }
+  if (G.problem && G.problem !== 'custom' && !G.found) {
+    const P = PROBLEMS[G.problem];
+    const told = G.tries.length > 0;
+    if (!first) await line(id, A.hello);
+    await line('me', told ? `(${PROBLEMS[G.problem].short}. 이 문제를 해결해 주실 수 있는지 여쭈었다.)` : P.ask);
+    if (P.target === id) {
+      await lines(id, A.accept);
+      G.found = true; G.target = id; G.tries.push({who:id, ok:true});
+      toast(`<b>건의 대상을 찾았어요!</b> ${esc(PEOPLE[id].name)}`, 'ok');
+      save(); updateHud();
+      await askCards(id); return;
     }
-    if (a === 'cards') { await askCards(id); }
+    G.tries.push({who:id, ok:false});
+    await lines(id, WRONG_TAIL.map(t => t.replace('{role}', A.role)));
+    save(); updateHud();
+    if (G.tries.filter(t => !t.ok).length === 2) await line('owl', "(부엉이 목소리) 괜찮아요, 틀려 봐야 찾을 수 있어요. 어른들이 말한 '맡은 일'을 떠올려 보세요. 그 문제가 생긴 곳을 관리하는 사람, 또는 그 일을 정하는 사람은 누구일까요?");
+    return;
   }
+  if (G.found && G.target === id && G.problem !== 'custom' && G.cards.length < 3) { if (!first) await line(id, A.hello); await askCards(id); return; }
+  if (!first) { await line(id, A.hello); await line(id, A.role); }
+  if (G.found && G.target === id && G.cards.length >= 3) await line(id, '좋은 건의문 기다릴게요. 궁금한 게 생기면 언제든 다시 와요.');
+}
+function pickQuestions(id, need){
+  return new Promise(res => {
+    const A = ADULTS[id];
+    const qs = A.qs.filter(q => !G.cards.includes(q.card)).map(q => ({q:q.q, card:q.card}));
+    if (!G['off_' + id]) qs.push({q:A.offQ.q, off:true});
+    const order = qs.map((q, i) => [q, (i * 7 + id.length) % qs.length]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
+    const n = Math.min(need, order.length);
+    openPanel(`<div class="gate"><div class="gh"><img src="${faceUrl(id)}" alt=""><div><h2>${esc(PEOPLE[id].name)}께 무엇을 여쭤볼까요?</h2><p>이 사람이 <b>무엇을 중요하게 여기는지</b> 알 수 있는 질문을 ${n}개 고르세요.</p></div></div>
+      <div class="selfs">${order.map((q, i) => `<label class="self"><input type="checkbox" data-i="${i}"><span>${esc(q.q)}</span></label>`).join('')}</div>
+      <p class="msg" id="qmsg"></p><div class="pbtns"><button type="button" class="btn go" id="qask" disabled>여쭤보기</button></div></div>`, false);
+    const boxes = [...$('#pbox').querySelectorAll('.self input')];
+    const upd = () => { const c = boxes.filter(b => b.checked).length; $('#qask').disabled = c !== n; $('#qmsg').textContent = c > n ? `${n}개만 골라 주세요.` : ''; };
+    boxes.forEach(b => b.onchange = upd);
+    $('#qask').onclick = () => { const sel = boxes.filter(b => b.checked).map(b => order[+b.dataset.i]); closePanel(); res(sel); };
+  });
 }
 async function askCards(id){
   const A = ADULTS[id];
-  for (;;) {
-    const qs = A.qs.filter(q => !G.cards.includes(q.card));
-    const list = [...qs.map(q => q.q)];
-    const showOff = !G['off_' + id];
-    if (showOff) list.push(A.offQ.q);
-    list.push('이제 충분히 들었어요.');
-    const c = await ask('me', '(무엇을 물어볼까?)', list);
-    if (c === list.length - 1) { await line(id, '궁금한 게 생기면 언제든 다시 와요.'); break; }
-    if (showOff && c === list.length - 2) { G['off_' + id] = true; await lines(id, A.offQ.a); continue; }
-    const q = qs[c];
-    await line('me', q.q);
-    await lines(id, q.a);
-    G.cards.push(q.card);
-    toast(`<b>관심사 카드</b> 「${esc(q.card)}」 (${G.cards.length}/3)`, 'ok');
-    save(); updateHud();
-    if (G.cards.length >= 3) {
-      await line(id, '이 정도면 제가 무엇을 중요하게 생각하는지 충분히 알겠죠? 좋은 건의문 기다릴게요.');
-      if (!G.cardsNote) { G.cardsNote = true;
-        await lines('owl', ["(부엉이 목소리) 부엉! 관심사 카드 세 장을 모두 모았어요.",
-          "이제 아래쪽 '계획 카드' 버튼을 눌러 건의 주제, 목적, 예상 독자 분석을 써 보세요. 독자 분석에는 방금 모은 관심사 카드의 내용을 꼭 넣어야 해요. 다 쓰면 동쪽 끝 점검 게이트로 오세요!"]); }
-      break;
+  await line(id, A.qPrompt + ' 궁금한 걸 한꺼번에 물어봐도 괜찮아요.');
+  while (G.cards.length < 3) {
+    const sel = await pickQuestions(id, 3 - G.cards.length);
+    for (const q of sel) {
+      await line('me', q.q);
+      if (q.off) { G['off_' + id] = true; await lines(id, A.offQ.a); continue; }
+      const full = A.qs.find(x => x.card === q.card);
+      await lines(id, full.a);
+      G.cards.push(full.card);
+      toast(`<b>관심사 카드</b> 「${esc(full.card)}」 (${G.cards.length}/3)`, 'ok');
+      save(); updateHud();
     }
+    if (G.cards.length < 3) await line(id, '또 궁금한 게 있나요? 내가 무엇을 걱정하는지 물어보면 더 알려 줄게요.');
   }
+  await line(id, '이 정도면 제가 무엇을 중요하게 생각하는지 충분히 알겠죠? 좋은 건의문 기다릴게요.');
+  if (!G.cardsNote) { G.cardsNote = true;
+    await line('owl', "(부엉이 목소리) 부엉! 관심사 카드 세 장을 모두 모았어요. 이제 계획 카드를 써 볼까요? 다 쓰고 저장하면 제가 바로 날아가서 점검해 줄게요!");
+    openPlan(); }
 }
 
 /* ============================== 점검 게이트 1 ============================== */
@@ -1080,33 +1055,43 @@ function readerHasCard(){
   return A.qs.filter(q => G.cards.includes(q.card)).some(q => r.includes(q.card) || q.keys.some(k => r.includes(k)));
 }
 async function gate1(){
-  if (G.gate1) { await line('owl', '이미 첫 번째 게이트를 통과했어요! 동쪽으로 계속 가면 아이디어 숲이에요. 계획을 고치고 싶으면 언제든 계획 카드를 열어 보세요.'); return; }
+  if (G.gate1) { await line('owl', '첫 번째 게이트는 통과했어요! 동쪽으로 계속 가면 아이디어 숲이에요.'); return; }
   if (!planReady()) { await line('owl', GATE1.notYet); return; }
-  await lines('owl', GATE1.start);
-  const checks = [
-    ['건의 대상을 직접 찾아 확인했다', G.found],
-    ['건의 주제·목적·독자 분석이 모두 채워져 있다', true],
-    [G.problem === 'custom' ? '건의 대상이 걱정할 점 3가지를 적었다' : '관심사 카드 3장을 모았다', true],
-    ['독자 분석에 관심사 내용이 들어 있다', readerHasCard()]
-  ];
-  await showCheck('돋보기 점검 · 계획 카드', checks);
-  if (!readerHasCard()) {
-    await line('owl', GATE1.noReader);
-    addLog('1단계 계획하기', '점검 게이트 1: 독자 분석에 관심사가 빠져 있어 되돌아감');
-    await line('owl', GATE1.fix); openPlan('reader'); return;
+  const p = G.plan;
+  const r = await gatePanel({
+    title:'점검 게이트 1 · 계획하기',
+    say:'계획 카드를 돋보기로 살펴볼게요. 두 가지만 스스로 확인하면 통과예요!',
+    summary:[['건의 대상', PEOPLE[G.target] ? PEOPLE[G.target].name : ''], ['건의 목적', p.purpose], ['독자 분석', p.reader]],
+    auto:[['건의 대상을 직접 찾아 확인했다', G.found], ['주제·목적·독자 분석을 모두 썼다', true], ['독자 분석에 관심사 내용이 들어 있다', readerHasCard()]],
+    self:['누구에게, 무엇을 위해 쓰는지 분명하다', '읽을 사람이 걱정할 점과 내가 강조할 점을 적었다'],
+    fixLabel:'계획 카드 고치기'
+  });
+  if (r === 'later') return;
+  if (r !== 'pass') {
+    addLog('1단계 계획하기', r === 'auto' ? '점검 게이트 1: 독자 분석에 관심사가 빠져 있어 되돌아감' : '점검 게이트 1: 스스로 점검하고 계획 카드를 고치러 감');
+    openPlan(r === 'auto' ? 'reader' : null); return;
   }
-  for (const q of GATE1.q) {
-    const c = await ask('owl', q.t, ['네, 그래요.', '아니요, 부족해요.', '잘 모르겠어요.']);
-    if (c !== 0) {
-      addLog('1단계 계획하기', `점검 게이트 1: '${q.fix}'을(를) 다시 보기로 함`);
-      await line('owl', GATE1.fix); openPlan(q.fix === '건의 목적' ? 'purpose' : q.fix === '예상 독자 분석' ? 'reader' : null); return;
-    }
-  }
-  await lines('owl', GATE1.pass.slice(0, 2));
   G.gate1 = true; G.badges = Math.max(G.badges, 1); player.jump = 1.2; MAP._grid = null;
   toast('<b>점검 배지 1</b>을 받았어요! 게이트가 열렸어요.', 'gold');
   save(); updateHud();
-  await lines('owl', GATE1.pass.slice(2));
+  await line('owl', GATE1.pass);
+}
+function gatePanel(o){
+  return new Promise(res => {
+    const autoOk = o.auto.every(x => x[1]);
+    const face = faceUrl('owl');
+    openPanel(`<div class="gate"><div class="gh"><img src="${face}" alt=""><div><h2>${esc(o.title)}</h2><p>${esc(o.say)}</p></div></div>
+      ${o.summary ? `<dl class="gsum">${o.summary.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}
+      <ul class="checks">${o.auto.map(([t, ok]) => `<li class="${ok ? 'ok' : 'no'}"><span>${ok ? '✓' : '!'}</span>${esc(t)}</li>`).join('')}</ul>
+      ${autoOk ? `<p class="gq">스스로 확인하기 <small>맞으면 눌러 체크하세요</small></p><div class="selfs">${o.self.map((t, i) => `<label class="self"><input type="checkbox" data-i="${i}"><span>${esc(t)}</span></label>`).join('')}</div>`
+        : `<p class="msg">느낌표(!)가 붙은 곳을 고쳐야 통과할 수 있어요.</p>`}
+      <div class="pbtns"><button type="button" class="btn" id="gfix">${esc(o.fixLabel)}</button>${autoOk ? '<button type="button" class="btn go" id="gpass" disabled>통과하기</button>' : ''}</div></div>`, true, () => { if (!done) res('later'); });
+    let done = false;
+    const pass = $('#gpass');
+    if (pass) $('#pbox').querySelectorAll('.self input').forEach(cb => cb.onchange = () => { pass.disabled = ![...$('#pbox').querySelectorAll('.self input')].every(x => x.checked); });
+    $('#gfix').onclick = () => { done = true; closePanel(); res(autoOk ? 'self' : 'auto'); };
+    if (pass) pass.onclick = () => { done = true; closePanel(); res('pass'); };
+  });
 }
 function showCheck(title, checks){
   return new Promise(res => {
@@ -1160,30 +1145,29 @@ async function portalBack(){
   else { player.x += 60; }
 }
 async function gate2(){
-  if (G.gate2) { await line('owl', '두 번째 게이트도 통과했어요! 다음 시험판에서 다리 공방이 열릴 거예요. 오른쪽 위 \'결과 보기\'로 지금까지 만든 것을 볼 수 있어요.'); return; }
+  if (G.gate2) { await line('owl', '두 번째 게이트도 통과했어요! 아래 \'결과 보기\'로 지금까지 만든 것을 볼 수 있어요.'); return; }
   const kept = G.orbs.filter(o => !o.thrown);
   const ideas = G.ideas.filter(t => t.trim().length >= 8);
   const iv = Object.keys(G.interviews).length;
   const bad = kept.filter(o => isIrrelevant(o));
   const total = kept.filter(o => !isIrrelevant(o)).length + ideas.length;
-  await lines('owl', GATE2.start);
-  const checks = [[`쓸 만한 구슬 6개 이상 (지금 ${total}개)`, total >= 6], [`친구 인터뷰 2번 이상 (지금 ${iv}번)`, iv >= 2],
-    [`내 생각 구슬(해결 방안) 2개 이상 (지금 ${ideas.length}개)`, ideas.length >= 2], ['관련 없는 구슬 골라내기', bad.length === 0]];
-  await showCheck('돋보기 점검 · 구슬 주머니', checks);
-  if (total < 6 || iv < 2 || ideas.length < 2) { await line('owl', '아직 모자란 것이 있어요. 위의 점검표에서 느낌표(!)가 붙은 것을 채워 오세요. 숲을 더 돌아다니거나, 친구에게 묻거나, 마을로 되돌아가도 좋아요.'); return; }
-  if (bad.length) {
-    await line('owl', GATE2.bad + ' 걸린 구슬: ' + bad.slice(0, 3).map(o => '「' + o.text + '」').join(', '));
-    addLog('2단계 내용 생성하기', `점검 게이트 2: 관련 없는 구슬 ${bad.length}개를 다시 살피러 감`);
+  if (total < 6 || iv < 2 || ideas.length < 2) { await line('owl', GATE2.notYet); return; }
+  const r = await gatePanel({
+    title:'점검 게이트 2 · 내용 생성하기',
+    say: bad.length ? '돋보기에 걸린 구슬이 있어요. 주제와 관련 없는 구슬을 골라내고 다시 오세요.' : '구슬을 잘 모았어요. 한 가지만 스스로 확인하면 통과예요!',
+    summary:[['주제', topicTitle()]].concat(bad.length ? [['걸린 구슬', bad.slice(0, 3).map(o => '「' + o.text + '」').join(' ')]] : []),
+    auto:[[`쓸 만한 구슬 6개 이상 (${total}개)`, true], [`친구 인터뷰 2번 이상 (${iv}번)`, true], [`내 생각 구슬 2개 이상 (${ideas.length}개)`, true], ['관련 없는 구슬을 골라냈다', bad.length === 0]],
+    self:['건의 대상이 걱정하는 점에 답할 구슬이 있다'],
+    fixLabel:'구슬 주머니 열기'
+  });
+  if (r === 'later') return;
+  if (r !== 'pass') {
+    addLog('2단계 내용 생성하기', r === 'auto' ? `점검 게이트 2: 관련 없는 구슬 ${bad.length}개를 다시 살피러 감` : '점검 게이트 2: 스스로 점검하고 구슬을 다시 살피러 감');
     openPouch(); return;
   }
-  for (const q of GATE2.q) {
-    const c = await ask('owl', q.t, ['네, 그래요.', '아니요, 부족해요.', '잘 모르겠어요.']);
-    if (c !== 0) { addLog('2단계 내용 생성하기', '점검 게이트 2: 구슬을 다시 살피기로 함'); await line('owl', GATE2.fix); openPouch(); return; }
-  }
-  await lines('owl', GATE2.pass.slice(0, 2));
   G.gate2 = true; G.badges = Math.max(G.badges, 2); player.jump = 1.2; MAP._grid = null;
   toast('<b>점검 배지 2</b>를 받았어요!', 'gold'); save(); updateHud();
-  await lines('owl', GATE2.pass.slice(2));
+  await line('owl', GATE2.pass);
   openNet(true);
 }
 function isIrrelevant(o){
@@ -1281,6 +1265,7 @@ function render(){
   if (mapId === 'village') marker((G.gate1 ? 2205 : 2330)*S, 1046*S - 112, G.gate1 ? 'ok' : (planReady() ? 'ex' : 'none'));
   // 상호작용 안내
   if (!busy && !dlgOpen) { const o = nearest(); if (o) prompt(o.x, o.y - (o.type === 'npc' ? 150 : 70), o.type === 'npc' ? '말 걸기' : o.type.startsWith('gate') ? '부엉이와 이야기' : '살펴보기'); }
+  drawGoal();
   // 구름 그림자·새
   ctx.fillStyle = 'rgba(43,34,64,.08)';
   for (let i = 0; i < 4; i++) { const x = ((T * 26 + i * 900) % (MAP.w + 800)) - 400, y = [300, 900, 1400, 620][i] * (MAP.h / 1800);
@@ -1315,6 +1300,55 @@ function prompt(x, y, t){
   ctx.fillStyle = '#ffd23f'; ctx.textAlign = 'center'; ctx.fillText(s, x, y + 5);
 }
 
+/* ============================== 다음 할 일 안내(화살표) ============================== */
+function nearestOf(list){ let b = null, bd = 1e9; for (const o of list) { const d = Math.hypot(o.x - player.x, o.y - player.y); if (d < bd) { bd = d; b = o; } } return b; }
+function nextGoal(){
+  if (mapId === 'village') {
+    if (!G.gate1) {
+      const npcs = MAP.npcs;
+      if (Object.keys(G.heard).length < 3) { const n = nearestOf(npcs.filter(n => n.kind === 'complain' && !G.heard[n.id])); return n ? {x:n.x, y:n.y, h:150, name:'하소연 듣기'} : null; }
+      if (!G.problem) return {btn:'[data-act=pick]'};
+      if (!G.found) { const tried = G.tries.map(t => t.who); const n = nearestOf(npcs.filter(n => n.kind === 'adult' && !tried.includes(n.id))) || nearestOf(npcs.filter(n => n.kind === 'adult')); return n ? {x:n.x, y:n.y, h:150, name:'어른에게 묻기'} : null; }
+      if (G.problem !== 'custom' && G.cards.length < 3) { const n = npcs.find(n => n.id === G.target); return n ? {x:n.x, y:n.y, h:150, name:'관심사 묻기'} : null; }
+      return {btn:'#bplan'};
+    }
+    if (!G.gate2) return {x:2440*S, y:1000*S, h:60, name:'아이디어 숲'};
+    return null;
+  }
+  if (G.gate2) return null;
+  const ideas = G.ideas.filter(t => t.trim().length >= 8).length;
+  const total = G.orbs.filter(o => !o.thrown && !isIrrelevant(o)).length + ideas;
+  const left = forestOrbs().filter(o => !o.got);
+  if (total - ideas < 6 && left.length) { const o = nearestOf(left); return {x:o.x, y:o.y + 30, h:70, name:'구슬 줍기'}; }
+  if (Object.keys(G.interviews).length < 2) { const n = nearestOf(MAP.npcs.filter(n => !G.interviews[n.id])); return n ? {x:n.x, y:n.y, h:150, name:'친구 인터뷰'} : null; }
+  return {btn:'#bpouch'};
+}
+let goalNow = null;
+function drawGoal(){
+  const g0 = busy || dlgOpen ? null : nextGoal();
+  const btnSel = g0 && g0.btn ? g0.btn : null;
+  document.querySelectorAll('.nudge').forEach(el => { if (!btnSel || !el.matches(btnSel)) el.classList.remove('nudge'); });
+  if (btnSel) { const el = document.querySelector(btnSel); if (el) el.classList.add('nudge'); }
+  goalNow = g0;
+  if (!g0 || g0.btn) return;
+  const vw = VW / ZOOM, vh = VH / ZOOM;
+  const tx = g0.x, ty = g0.y - g0.h;
+  const inView = tx > cam.x + 30 && tx < cam.x + vw - 30 && ty > cam.y + 60 && ty < cam.y + vh - 60;
+  const yb = Math.sin(T * 5) * 7;
+  const arrowDown = (x, y) => { ctx.save(); ctx.translate(x, y + yb); ctx.beginPath(); ctx.moveTo(-16, -26); ctx.lineTo(16, -26); ctx.lineTo(16, -8); ctx.lineTo(28, -8); ctx.lineTo(0, 18); ctx.lineTo(-28, -8); ctx.lineTo(-16, -8); ctx.closePath();
+    ctx.fillStyle = '#ffd23f'; ctx.strokeStyle = '#2b2240'; ctx.lineWidth = 5; ctx.lineJoin = 'round'; ctx.stroke(); ctx.fill(); ctx.restore(); };
+  if (inView) arrowDown(tx, ty - 26);
+  const dx = g0.x - player.x, dy = (g0.y - 60) - (player.y - 60), d = Math.hypot(dx, dy);
+  if (d > 170) {
+    const a = Math.atan2(dy, dx), r = 96 + Math.sin(T * 6) * 8;
+    ctx.save(); ctx.translate(player.x + Math.cos(a) * r, player.y - 60 + Math.sin(a) * r); ctx.rotate(a); ctx.scale(1.5, 1.5);
+    ctx.beginPath(); ctx.moveTo(22, 0); ctx.lineTo(-8, -20); ctx.lineTo(-8, -9); ctx.lineTo(-22, -9); ctx.lineTo(-22, 9); ctx.lineTo(-8, 9); ctx.lineTo(-8, 20); ctx.closePath();
+    ctx.fillStyle = '#ffd23f'; ctx.strokeStyle = '#2b2240'; ctx.lineWidth = 3.5; ctx.lineJoin = 'round'; ctx.stroke(); ctx.fill(); ctx.restore();
+    if (!inView) { ctx.font = '17px Jua, sans-serif'; const s = g0.name; const w = ctx.measureText(s).width + 18; const lx = player.x + Math.cos(a) * (r + 82), ly = player.y - 60 + Math.sin(a) * (r + 62);
+      ctx.fillStyle = 'rgba(43,34,64,.9)'; rr(lx - w/2, ly - 13, w, 26, 9); ctx.fill(); ctx.fillStyle = '#ffd23f'; ctx.textAlign = 'center'; ctx.fillText(s, lx, ly + 5); }
+  }
+}
+
 /* ============================== 작은 지도 ============================== */
 const mini = $('#mini'), mctx = mini.getContext('2d');
 let miniBase = null;
@@ -1344,15 +1378,12 @@ function questItems(){
     it.push(['해결할 수 있는 사람 찾기', G.found]);
     if (G.problem === 'custom') it.push(['건의 대상이 걱정할 점 3가지 쓰기', G.custom.concerns.filter(c => c.trim().length >= 2).length >= 3]);
     else it.push([`관심사 카드 ${G.cards.length}/3장`, G.cards.length >= 3]);
-    it.push(['계획 카드 쓰기', !!planReady()]);
-    it.push(['점검 게이트 1 통과 (동쪽 끝)', G.gate1]);
+    it.push(['계획 카드 쓰고 점검받기', G.gate1]);
   } else {
     const kept = G.orbs.filter(o => !o.thrown && !isIrrelevant(o)).length + G.ideas.filter(t => t.trim().length >= 8).length;
     it.push([`쓸 만한 구슬 ${kept}/6개`, kept >= 6]);
     it.push([`친구 인터뷰 ${Object.keys(G.interviews).length}/2번`, Object.keys(G.interviews).length >= 2]);
-    it.push([`내 생각 구슬 ${G.ideas.filter(t => t.trim().length >= 8).length}/2개`, G.ideas.filter(t => t.trim().length >= 8).length >= 2, 'pouch']);
-    it.push(['관련 없는 구슬 골라내기', G.orbs.filter(o => !o.thrown && isIrrelevant(o)).length === 0 && G.orbs.length > 0, 'pouch']);
-    it.push(['점검 게이트 2 통과 (동쪽 끝)', G.gate2]);
+    it.push([`구슬 주머니 정리하고 점검받기 (내 생각 ${G.ideas.filter(t => t.trim().length >= 8).length}/2개)`, G.gate2, 'pouch']);
   }
   return it;
 }
@@ -1369,7 +1400,8 @@ function updateHud(){
   $('#hface').src = headUrl(G.look);
   $('#hstage').innerHTML = !G.gate1 ? '1단계 · 불편 마을 <em>계획하기</em>' : mapId === 'forest' ? '2단계 · 아이디어 숲 <em>내용 생성하기</em>' : '불편 마을 <em>되돌아와서 살피는 중</em>';
   $('#hbadges').innerHTML = [0,1,2,3,4].map(i => `<i class="${i < G.badges ? 'on' : ''}">${i < G.badges ? '✓' : ''}</i>`).join('');
-  $('#hquest').innerHTML = '<b>지금 할 일</b>' + questItems().map(([t, ok, btn]) => `<div class="${ok ? 'ok' : ''}"><span>${ok ? '☑' : '☐'}</span> ${esc(t)}${btn === 'pick' && !G.gate1 ? ` <button type="button" class="mini" data-act="pick">${G.problem ? '바꾸기' : '고르기'}</button>` : ''}</div>`).join('')
+  let curSet = false;
+  $('#hquest').innerHTML = '<b>지금 할 일</b>' + questItems().map(([t, ok, btn]) => { const cur = !ok && !curSet; if (cur) curSet = true; return `<div class="${ok ? 'ok' : cur ? 'cur' : ''}"><span>${ok ? '☑' : cur ? '▶' : '☐'}</span> ${esc(t)}${btn === 'pick' && !G.gate1 ? ` <button type="button" class="mini" data-act="pick">${G.problem ? '바꾸기' : '고르기'}</button>` : ''}</div>`; }).join('')
     + (G.problem ? `<div class="topic">주제: ${esc(topicTitle())}</div>` : '');
   $('#bpouch').hidden = !G.gate1; $('#bnet').hidden = !G.gate2;
   $('#blog').querySelector('em').textContent = G.log.length;
@@ -1455,6 +1487,7 @@ function openPlan(focus){
       if (!ch.length) ch.push('걱정할 점을 고침');
       addLog('1단계 계획하기', '계획 카드를 고침: ' + ch.join(' / '));
     }
+    if (!G.gate1 && planReady()) setTimeout(() => { if (!busy && !dlgOpen) act({type:'gate1', id:'gate1', x:player.x, y:player.y}); }, 250);
   };
   panelOnClose = commit;
   $('#fsave').onclick = () => { closePanel(); toast('<b>계획 카드를 저장했어요.</b>', 'ok'); };
@@ -1481,7 +1514,7 @@ function openPouch(){
     save(); openPouch();
   };
   $('#addidea').onclick = () => { saveIdeas(); G.ideas.push(''); openPouch(); setTimeout(() => { const all = document.querySelectorAll('#pbox .idea'); all[all.length - 1].focus(); }, 30); };
-  $('#pdone').onclick = closePanel;
+  $('#pdone').onclick = () => { closePanel(); if (!G.gate2 && gate2Ready()) setTimeout(() => { if (!busy && !dlgOpen) act({type:'gate2', id:'gate2', x:player.x, y:player.y}); }, 250); };
 }
 function openLog(){
   const rows = G.log.length ? G.log.map(l => `<li><time>${esc(l.t)}</time><b>${esc(l.stage)}</b><span>${esc(l.what)}</span></li>`).join('') : '<p class="note">아직 기록이 없어요. 점검 게이트에서 되돌아가 고치거나, 숲에서 마을로 되돌아가면 여기에 남아요.</p>';
